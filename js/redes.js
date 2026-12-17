@@ -12,8 +12,11 @@
   function wa(num) { var n = String(num || '').replace(/\D/g, ''); return n ? 'https://wa.me/' + n : ''; }
   function urlDe(red) { return red === 'whatsapp' ? wa(R.whatsapp) : seguro(R[red]); }
   function usuario(url) {
-    var m = url.match(/\/(@?[A-Za-z0-9_.-]+)\/?(?:\?.*)?$/);
-    return m ? (m[1].charAt(0) === '@' ? m[1] : '@' + m[1]) : '';
+    var ruta = '';
+    try { ruta = new URL(url).pathname; } catch (e) { return ''; }
+    var m = ruta.match(/^\/(@?[A-Za-z0-9_.-]+)\/?$/);
+    if (!m || /\.php$/i.test(m[1])) return '';
+    return m[1].charAt(0) === '@' ? m[1] : '@' + m[1];
   }
 
   document.querySelectorAll('[data-red]').forEach(function (a) {

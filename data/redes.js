@@ -3,8 +3,8 @@
    whatsapp: solo números con indicativo, p. ej. "573001234567". */
 window.AO_REDES = {
   youtube:   "",
-  instagram: "",
-  tiktok:    "",
-  facebook:  "",
+  instagram: "https://www.instagram.com/autoorigen/",
+  tiktok:    "https://www.tiktok.com/@autoorigen",
+  facebook:  "https://www.facebook.com/profile.php?id=61579076891002",
   whatsapp:  ""
 };

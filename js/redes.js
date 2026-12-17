@@ -26,11 +26,13 @@
     a.target = '_blank';
     a.rel = 'noopener';
     a.removeAttribute('onclick');
-    a.classList.remove('ph-box');
+    a.classList.remove('ph-box', 'is-pronto');
     var tag = a.querySelector('.ph-box__tag');
     if (tag) tag.remove();
     var t = a.querySelector('[data-red-texto]');
-    if (t && red !== 'whatsapp') t.textContent = NOMBRES[red] + ' ' + usuario(url);
+    if (t && red !== 'whatsapp') {
+      t.textContent = a.classList.contains('social-card') ? (usuario(url) || 'Autoorigen') : NOMBRES[red] + ' ' + usuario(url);
+    }
   });
 
   var numero = document.querySelector('[data-red-numero]');

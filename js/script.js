@@ -104,3 +104,25 @@
     });
   }
 })();
+
+/* Video del inicio: versión vertical en celular, horizontal en computador. */
+(function () {
+  var v = document.getElementById('heroVideo');
+  if (!v || !v.dataset.escritorio) return;
+  var q = ((document.currentScript && document.currentScript.src) || '').split('?v=')[1] || '1';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ver = (v.querySelector('source') || {}).src || '';
+  function elegir() {
+    var movil = window.matchMedia('(max-width: 860px), (orientation: portrait)').matches;
+    var base = movil ? v.dataset.movil : v.dataset.escritorio;
+    if (ver === base) return;
+    ver = base;
+    v.poster = base + '.jpg?v=' + q;
+    v.innerHTML = '<source src="' + base + '.webm?v=' + q + '" type="video/webm">' +
+                  '<source src="' + base + '.mp4?v=' + q + '" type="video/mp4">';
+    v.load();
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  elegir();
+  window.addEventListener('resize', function () { clearTimeout(elegir.t); elegir.t = setTimeout(elegir, 300); });
+})();

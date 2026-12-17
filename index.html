@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=589356855768">
+<link rel="stylesheet" href="css/style.css?v=904965534154">
 </head>
 <body>
 
@@ -52,10 +52,10 @@
       <ul>
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#vehiculos">Vehículos</a></li>
-        <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#aprende">Aprende</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -73,15 +73,25 @@
   <!-- ============ HERO ============ -->
   <section class="hero" id="inicio">
     <div class="hero__media" aria-hidden="true">
-      <video class="hero__video" autoplay muted loop playsinline preload="metadata"
-             poster="img/hero/burbuja.jpg" disablepictureinpicture>
-        <source src="img/hero/burbuja.webm" type="video/webm">
-        <source src="img/hero/burbuja.mp4" type="video/mp4">
-      </video>
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" disablepictureinpicture
+             poster="img/hero/giro-escritorio.jpg?v=904965534154"
+             data-escritorio="img/hero/giro-escritorio" data-movil="img/hero/giro-movil"></video>
       <div class="hero__shade"></div>
-      <div class="hero__scanlines"></div>
-      <div class="hero__grid"></div>
+      <div class="hero__marco">
+        <i style="--x:25%"></i><i style="--x:50%"></i><i style="--x:75%"></i>
+        <b style="--x:25%;--y:22%"></b><b style="--x:50%;--y:22%"></b><b style="--x:75%;--y:22%"></b>
+        <b style="--x:25%;--y:74%"></b><b style="--x:50%;--y:74%"></b><b style="--x:75%;--y:74%"></b>
+      </div>
+      <div class="hero__gigante"><div><span>LAND CRUISER · BURBUJA · 4X4 · </span><span>LAND CRUISER · BURBUJA · 4X4 · </span></div></div>
     </div>
+
+    <a class="hero__destacado" id="heroDestacado" href="#vehiculos" hidden>
+      <span class="hero__destacado-tag">DESTACADO</span>
+      <strong class="hero__destacado-nombre"></strong>
+      <span class="hero__destacado-datos"></span>
+      <span class="hero__destacado-precio"></span>
+      <span class="hero__destacado-cta">Ver ficha completa →</span>
+    </a>
 
     <div class="wrap hero__content">
       <p class="eyebrow reveal" data-reveal>AUTOORIGEN · TALLER · DIAGNÓSTICO · RESTAURACIÓN</p>
@@ -167,51 +177,8 @@
     </div>
   </section>
 
-  <!-- ============ NOSOTROS ============ -->
-  <section class="section" id="nosotros">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" data-reveal>NOSOTROS</p>
-        <h2 data-reveal>Un padre, un hijo, y años bajo el capó.</h2>
-      </div>
-
-      <div class="grid-2 nosotros__grid">
-        <div class="nosotros__copy" data-reveal>
-          <p>
-            Autoorigen nace de la experiencia de un padre y un hijo. Él empezó en la mecánica
-            desde muy joven, alrededor de los 19 años, y con el tiempo también trabajó como
-            asesor comercial de vehículos. Su hijo empezó trabajando a su lado y pasó por esa
-            misma experiencia comercial.
-          </p>
-          <p>
-            En algún momento decidieron emprender juntos: una compraventa de vehículos con
-            recursos, conocimiento y esfuerzo propio. Fue un proyecto ambicioso que terminó
-            presentando dificultades y no llegó a donde esperaban. No lo contamos como una
-            historia de éxito perfecto, porque no lo fue. Pero de ahí salió gran parte de lo
-            que hoy es Autoorigen: transparencia, responsabilidad, atención al cliente,
-            negociación, conocimiento del mercado y la convicción de que las soluciones
-            honestas son las únicas que realmente funcionan.
-          </p>
-          <p>
-            Hoy, después de varios años trabajando juntos, seguimos aplicando esa misma
-            experiencia — ahora puesta al servicio de cada vehículo que llega al taller.
-          </p>
-        </div>
-
-        <ul class="tag-log" data-reveal>
-          <li><span class="tag-log__k">ORIGEN</span><span class="tag-log__v">Padre + hijo, experiencia compartida</span></li>
-          <li><span class="tag-log__k">INICIO EN MECÁNICA</span><span class="tag-log__v">~19 años de edad</span></li>
-          <li><span class="tag-log__k">EXPERIENCIA PREVIA</span><span class="tag-log__v">Asesoría comercial de vehículos</span></li>
-          <li><span class="tag-log__k">PRIMER EMPRENDIMIENTO</span><span class="tag-log__v">Compraventa propia — con dificultades y aprendizajes</span></li>
-          <li><span class="tag-log__k">TRAYECTORIA CONJUNTA</span><span class="tag-log__v">~7 años trabajando juntos</span></li>
-          <li><span class="tag-log__k">APRENDIZAJES</span><span class="tag-log__v">Transparencia · Responsabilidad · Honestidad</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ SERVICIOS ============ -->
-  <section class="section section--panel" id="servicios">
+  <section class="section" id="servicios">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-reveal>SERVICIOS</p>
@@ -296,7 +263,7 @@
   </section>
 
   <!-- ============ CÓMO TRABAJAMOS ============ -->
-  <section class="section" id="proceso">
+  <section class="section section--panel" id="proceso">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-reveal>CÓMO TRABAJAMOS</p>
@@ -343,7 +310,7 @@
   </section>
 
   <!-- ============ PROYECTOS ============ -->
-  <section class="section section--panel" id="proyectos">
+  <section class="section" id="proyectos">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-reveal>PROYECTOS</p>
@@ -383,7 +350,7 @@
   </section>
 
   <!-- ============ APRENDE ============ -->
-  <section class="section" id="aprende">
+  <section class="section section--panel" id="aprende">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-reveal>APRENDE</p>
@@ -444,6 +411,49 @@
             <span class="social-card__cta">Ver perfil →</span>
           </span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOSOTROS ============ -->
+  <section class="section" id="nosotros">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>NOSOTROS</p>
+        <h2 data-reveal>Un padre, un hijo, y años bajo el capó.</h2>
+      </div>
+
+      <div class="grid-2 nosotros__grid">
+        <div class="nosotros__copy" data-reveal>
+          <p>
+            Autoorigen nace de la experiencia de un padre y un hijo. Él empezó en la mecánica
+            desde muy joven, alrededor de los 19 años, y con el tiempo también trabajó como
+            asesor comercial de vehículos. Su hijo empezó trabajando a su lado y pasó por esa
+            misma experiencia comercial.
+          </p>
+          <p>
+            En algún momento decidieron emprender juntos: una compraventa de vehículos con
+            recursos, conocimiento y esfuerzo propio. Fue un proyecto ambicioso que terminó
+            presentando dificultades y no llegó a donde esperaban. No lo contamos como una
+            historia de éxito perfecto, porque no lo fue. Pero de ahí salió gran parte de lo
+            que hoy es Autoorigen: transparencia, responsabilidad, atención al cliente,
+            negociación, conocimiento del mercado y la convicción de que las soluciones
+            honestas son las únicas que realmente funcionan.
+          </p>
+          <p>
+            Hoy, después de varios años trabajando juntos, seguimos aplicando esa misma
+            experiencia — ahora puesta al servicio de cada vehículo que llega al taller.
+          </p>
+        </div>
+
+        <ul class="tag-log" data-reveal>
+          <li><span class="tag-log__k">ORIGEN</span><span class="tag-log__v">Padre + hijo, experiencia compartida</span></li>
+          <li><span class="tag-log__k">INICIO EN MECÁNICA</span><span class="tag-log__v">~19 años de edad</span></li>
+          <li><span class="tag-log__k">EXPERIENCIA PREVIA</span><span class="tag-log__v">Asesoría comercial de vehículos</span></li>
+          <li><span class="tag-log__k">PRIMER EMPRENDIMIENTO</span><span class="tag-log__v">Compraventa propia — con dificultades y aprendizajes</span></li>
+          <li><span class="tag-log__k">TRAYECTORIA CONJUNTA</span><span class="tag-log__v">~7 años trabajando juntos</span></li>
+          <li><span class="tag-log__k">APRENDIZAJES</span><span class="tag-log__v">Transparencia · Responsabilidad · Honestidad</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -581,10 +591,10 @@
 
     <nav class="footer-nav" aria-label="Navegación de pie de página">
       <a href="#vehiculos">Vehículos</a>
-      <a href="#nosotros">Nosotros</a>
       <a href="#servicios">Servicios</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#aprende">Aprende</a>
+      <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Contacto</a>
     </nav>
 
@@ -594,10 +604,10 @@
   </div>
 </footer>
 
-<script src="data/redes.js?v=589356855768"></script>
-<script src="data/vehiculos.js?v=589356855768"></script>
-<script src="js/redes.js?v=589356855768"></script>
-<script src="js/vehiculos.js?v=589356855768"></script>
-<script src="js/script.js?v=589356855768"></script>
+<script src="data/redes.js?v=904965534154"></script>
+<script src="data/vehiculos.js?v=904965534154"></script>
+<script src="js/redes.js?v=904965534154"></script>
+<script src="js/vehiculos.js?v=904965534154"></script>
+<script src="js/script.js?v=904965534154"></script>
 </body>
 </html>

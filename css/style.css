@@ -597,45 +597,48 @@ html.ao-sin-scroll{ overflow:hidden; }
 .footer-redes a:hover{ border-color:var(--ignition); }
 .footer-redes svg{ width:18px; height:18px; fill:var(--paper-dim); }
 
-/* Video de fondo del inicio (Toyota Burbuja) */
-.hero__video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;
-  background:#0a0b0d url("../img/hero/burbuja.jpg") center/cover no-repeat; }
+/* Video de fondo del inicio (Toyota Burbuja, estilo estudio) */
+.hero__video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; z-index:0;
+  background:#0c0c0f url("../img/hero/giro-escritorio.jpg") center/cover no-repeat; }
 .hero__shade{ position:absolute; inset:0; z-index:0; pointer-events:none;
   background:
-    linear-gradient(90deg, rgba(10,11,13,.92) 0%, rgba(10,11,13,.70) 38%, rgba(10,11,13,.25) 70%, rgba(10,11,13,.45) 100%),
-    linear-gradient(0deg, rgba(10,11,13,1) 0%, rgba(10,11,13,0) 30%); }
-@media (max-width: 760px){
-  .hero__shade{ background: linear-gradient(0deg, rgba(10,11,13,.96) 15%, rgba(10,11,13,.55) 60%, rgba(10,11,13,.35) 100%); }
+    linear-gradient(90deg, rgba(10,11,13,.88) 0%, rgba(10,11,13,.55) 32%, rgba(10,11,13,0) 58%),
+    linear-gradient(0deg, rgba(10,11,13,1) 0%, rgba(10,11,13,0) 26%); }
+/* Cuadrícula fina con marcadores */
+.hero__marco{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+.hero__marco i{ position:absolute; top:0; bottom:0; left:var(--x); width:1px; background:rgba(255,255,255,.07); }
+.hero__marco::before, .hero__marco::after{ content:""; position:absolute; left:0; right:0; height:1px; background:rgba(255,255,255,.07); }
+.hero__marco::before{ top:22%; } .hero__marco::after{ top:74%; }
+.hero__marco b{ position:absolute; left:var(--x); top:var(--y); width:7px; height:7px; margin:-3px 0 0 -3px;
+  border:1px solid rgba(255,255,255,.45); background:var(--ink); }
+/* Tipografía gigante que corre al pie */
+.hero__gigante{ position:absolute; left:0; right:0; bottom:-.08em; z-index:1; overflow:hidden; pointer-events:none;
+  font-family:var(--font-display); font-weight:700; font-size:clamp(5rem, 17vw, 17rem); line-height:.82; letter-spacing:-.01em; }
+.hero__gigante div{ display:flex; width:max-content; animation:ao-gigante 38s linear infinite; }
+.hero__gigante span{ white-space:pre; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.16); }
+.hero__gigante span:nth-child(odd){ color:rgba(255,255,255,.05); }
+@keyframes ao-gigante{ to{ transform:translateX(-50%); } }
+/* Tarjeta flotante del vehículo destacado */
+.hero__destacado{ position:absolute; z-index:3; right:clamp(16px,4vw,56px); top:92px; width:250px;
+  display:flex; flex-direction:column; gap:6px; padding:16px 18px; border:1px solid rgba(255,255,255,.14); border-radius:6px;
+  background:rgba(18,19,23,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:var(--paper);
+  transition:border-color .2s var(--ease), transform .2s var(--ease); }
+.hero__destacado:hover{ border-color:var(--ignition); transform:translateY(-2px); }
+.hero__destacado-tag{ align-self:flex-start; font-family:var(--font-mono); font-size:.62rem; letter-spacing:.1em;
+  border:1px solid rgba(255,255,255,.25); padding:3px 8px; border-radius:3px; color:var(--paper-dim); }
+.hero__destacado-nombre{ font-family:var(--font-display); font-size:1.25rem; line-height:1.1; margin-top:4px; }
+.hero__destacado-datos{ font-family:var(--font-mono); font-size:.72rem; color:var(--paper-dim); line-height:1.5; }
+.hero__destacado-precio{ font-family:var(--font-mono); color:var(--ignition-2); font-size:1rem; }
+.hero__destacado-cta{ margin-top:6px; align-self:flex-start; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.06em;
+  background:var(--ignition); color:#140700; padding:7px 12px; border-radius:3px; font-weight:600; }
+.hero .hero__content{ padding-bottom: clamp(120px, 17vw, 240px); }
+@media (max-width: 860px){
+  .hero__video{ object-position:50% 0%; background-image:url("../img/hero/giro-movil.jpg"); background-position:center top; }
+  .hero__shade{ background: linear-gradient(0deg, rgba(10,11,13,.97) 18%, rgba(10,11,13,.55) 55%, rgba(10,11,13,.25) 100%); }
+  .hero__marco i:nth-child(1), .hero__marco i:nth-child(3), .hero__marco b{ display:none; }
+  .hero__destacado{ display:none; }
+  .hero .hero__content{ padding-bottom: 92px; padding-top: 0; }
+  .hero__shade{ background: linear-gradient(0deg, rgba(10,11,13,.97) 38%, rgba(10,11,13,.6) 58%, rgba(10,11,13,0) 78%); }
+  .hero__destacado-datos{ display:none; }
 }
-@media (prefers-reduced-motion: reduce){ .hero__video{ display:none; } .hero__media{ background:#0a0b0d url("../img/hero/burbuja.jpg") center/cover; } }
-
-/* Aprende: tarjetas de redes con vista previa */
-.social-card{ padding:0; align-items:stretch; text-align:left; gap:0; overflow:hidden;
-  background:var(--panel-2); border:1px solid var(--line); border-radius:var(--radius); }
-.social-card__cover{ position:relative; display:block; aspect-ratio:16/10; background-size:cover; background-position:center;
-  filter:saturate(.9); }
-.social-card__cover::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,11,13,0) 35%, rgba(10,11,13,.85) 100%); }
-.social-card__badge{ position:absolute; left:14px; bottom:-18px; z-index:2; width:44px; height:44px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; background:var(--ink); border:2px solid var(--line); }
-.social-card__badge .social-card__icon{ width:22px; height:22px; }
-.social-card--youtube .social-card__badge{ background:#ff0033; border-color:#ff0033; }
-.social-card--instagram .social-card__badge{ background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7); border-color:transparent; }
-.social-card--tiktok .social-card__badge{ background:#000; border-color:#25f4ee; }
-.social-card--facebook .social-card__badge{ background:#1877f2; border-color:#1877f2; }
-.social-card__badge .social-card__icon{ fill:#fff; }
-.social-card--instagram .social-card__icon{ fill:none; stroke:#fff; stroke-width:2; }
-.social-card span.social-card__pronto{ color:var(--paper-dim); font-size:.62rem; }
-.social-card__pronto{ position:absolute; top:10px; right:10px; z-index:2; font-family:var(--font-mono); font-size:.62rem; letter-spacing:.08em;
-  background:rgba(10,11,13,.8); color:var(--paper-dim); padding:3px 7px; border-radius:2px; }
-.social-card:not(.is-pronto) .social-card__pronto{ display:none; }
-.social-card span.social-card__body{ font-family:var(--font-body, inherit); font-size:1rem; color:inherit; }
-.social-card__body{ display:flex; flex-direction:column; gap:4px; padding:28px 16px 16px; }
-.social-card__red{ font-family:var(--font-display); color:var(--paper); font-size:1.1rem; }
-.social-card .social-card__user{ font-family:var(--font-mono); font-size:.75rem; color:var(--ignition-2); }
-.social-card__desc{ color:var(--paper-dim); font-size:.85rem; line-height:1.35; }
-.social-card .social-card__cta{ margin-top:8px; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; color:var(--steel); }
-.social-card:not(.is-pronto):hover .social-card__cta{ color:var(--ignition-2); }
-.social-card.is-pronto{ cursor:default; }
-.social-card.is-pronto .social-card__cover{ filter:grayscale(.6) brightness(.8); }
-@media (max-width: 900px){ .social-grid{ grid-template-columns:repeat(2,1fr); } }
-@media (max-width: 480px){ .social-grid{ grid-template-columns:1fr 1fr; gap:12px; } .social-card__desc{ display:none; } }
+@media (prefers-reduced-motion: reduce){ .hero__video{ display:none; } .hero__media{ background:#0c0c0f url("../img/hero/giro-escritorio.jpg") center/cover; } .hero__gigante div{ animation:none; } }

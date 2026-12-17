@@ -13,6 +13,18 @@
   var lista = window.AO_VEHICULOS || [];
   var grid = document.getElementById('vehiculosGrid');
   if (!grid || !lista.length) return;
+
+  // Tarjeta del vehículo destacado en el inicio (el del video).
+  var dest = document.getElementById('heroDestacado');
+  var vd = lista.filter(function (x) { return /burbuja/.test(x.slug); })[0];
+  if (dest && vd) {
+    dest.querySelector('.hero__destacado-nombre').textContent = vd.nombre;
+    dest.querySelector('.hero__destacado-datos').textContent =
+      [vd.transmision, vd.combustible, vd.ciudad].filter(Boolean).join(' · ');
+    dest.querySelector('.hero__destacado-precio').textContent = vd.precio ? '$' + Number(vd.precio).toLocaleString('es-CO') : '';
+    dest.href = '#vehiculo/' + vd.slug;
+    dest.hidden = false;
+  }
   var REDES = window.AO_REDES || {};
 
   // ---------- utilidades ----------
